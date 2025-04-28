@@ -1,0 +1,9 @@
+# Ignore everything by default
+*
+
+# But NOT these files/folders
+!.gitignore
+!hypr/
+!waybar/
+!alacritty/
+!dunst
