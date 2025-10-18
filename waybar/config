@@ -1,0 +1,97 @@
+{
+    "position": "top",
+    "exlusive": "true",
+    "passthrough": "false",
+    "gtk-layer-shell": "true",
+    "spacing": 10,
+    "margin-top": 5,
+    "margin-bottom": 5,
+    "margin-left": 5,
+    "margin-right": 5,
+    "modules-left": ["group/pill1#left", "group/pill2#left"],
+    "modules-center": ["custom/playback"],
+    "modules-right": ["tray", "pulseaudio", "network","battery", "clock"],
+    "group/pill1#left": {
+        "modules": ["hyprland/workspaces"],
+        "orientation": "inherit"
+    },
+    "group/pill2#left": {
+        "modules": ["hyprland/window"],
+        "orientation": "inherit"
+    },
+    "hyprland/workspaces": {
+        "seperate-outputs": true
+    },
+    "hyprland/window": {
+        "format": "{class}",
+        "max-length": 20,
+        "separate-outputs": true,
+        "rewrite": {
+            "": "Desktop",
+            "Code": "Visual Studio Code",
+            "discord": "Discord",
+            "Spotify": "Spotify",
+            "Firefox": "Firefox",
+            "Chromium": "Chromium",
+            "YouTube Music Desktop App": "YT Music",
+            "thunderbird": "Thunderbird"
+        }
+    },
+    "network": {
+        "format-wifi": "{essid} ({signalStrength}%) <span color=\"#2dcc36\" size=\"large\"></span>",
+        "format-ethernet": "{ifname} ",
+        "format-disconnected": "", 
+        "max-length": 50,
+        "on-click": "kitty -e 'nmtui'"
+    },
+    "battery": {
+        "bat": "BAT1",
+        "interval": 30,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-icons": ["", "", "", "", ""],
+        "max-length": 25
+    },
+    "tray": {
+        "icon-size": 20,
+        "spacing": 10
+    },
+    "clock": {
+        "format": "  {:%a %b %d  %H:%M}",
+        "format-alt": "  {:%d-%m-%Y}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}  {format_source}",
+        "format-bluetooth": " {volume}% {format_source}",
+        "format-bluetooth-muted": "  {icon}  {format_source}",
+        "format-muted": "0%  ",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+    "custom/playback": {
+        "exec": "python3 ~/.config/waybar/scripts/mediaplayer.py",
+        "return-type": "json",
+        "format": "{text}",
+        "tooltip": false,
+        "tail": true
+    },
+    "mpris": {
+	"format": "{artist} - {title}",
+	"format-paused": "{artist} - {title}",
+    "ignored-players": ["firefox"]
+}
+}

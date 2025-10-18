@@ -3,7 +3,15 @@
 
 # But NOT these files/folders
 !.gitignore
+
 !hypr/
+!hypr/**
+
 !waybar/
+!waybar/**
+
 !alacritty/
-!dunst
+!alacritty/**
+
+!dunst/
+!dunst/**
